@@ -8,7 +8,7 @@ public class PublishToMessageBusActivityImpl implements PublishToMessageBusActiv
         //Sending to message bus like kafka or Message queues are not shown here
         //These messages would be used by downstream systems
         try {
-            Thread.sleep(5000);
+            Thread.sleep(2000);
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }

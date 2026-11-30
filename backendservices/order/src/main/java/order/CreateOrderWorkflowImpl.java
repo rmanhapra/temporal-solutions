@@ -12,13 +12,14 @@ import java.util.UUID;
 public class CreateOrderWorkflowImpl implements CreateOrderWorkflow {
 
     ActivityOptions options = ActivityOptions.newBuilder()
-            .setStartToCloseTimeout(Duration.ofSeconds(5))
+            .setStartToCloseTimeout(Duration.ofSeconds(30))
+            .setRetryOptions(RetryOptions.newBuilder().setMaximumAttempts(3).build())
             .build();
 
     //PaymentActivity options retries for retriable error
     ActivityOptions paymentOptions = ActivityOptions.newBuilder()
             .setStartToCloseTimeout(Duration.ofSeconds(30))
-            .setRetryOptions(RetryOptions.newBuilder().setMaximumAttempts(3).build())
+            .setRetryOptions(RetryOptions.newBuilder().setMaximumAttempts(5).build())
             .build();
 
     private final OrderCreateActivity orderActivity
