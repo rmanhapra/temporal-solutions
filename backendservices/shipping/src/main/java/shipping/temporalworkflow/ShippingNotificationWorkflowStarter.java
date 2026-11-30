@@ -7,7 +7,11 @@ import io.temporal.serviceclient.WorkflowServiceStubs;
 import shipping.ShippingNotificationWorkflow;
 import utilities.PaymentResponse;
 
+import java.util.logging.Logger;
+
 public class ShippingNotificationWorkflowStarter {
+    public static Logger logger = Logger.getLogger(ShippingNotificationWorkflowStarter.class.getName());
+
     public static void main(String[] args) {
         //Assume record is read from message bus and payment response is populated
         PaymentResponse paymentResponse = new PaymentResponse("orderId","shippingId","success");
@@ -22,6 +26,7 @@ public class ShippingNotificationWorkflowStarter {
                 .setTaskQueue("order-shipping").build();
 
         ShippingNotificationWorkflow workflow = client.newWorkflowStub(ShippingNotificationWorkflow.class, options);
+        logger.info("Consumed mesage from message bus and starting workflow");
 
         //Use a fire and forget mechanism so that workflow start asynchronously and you continue other order processing
         try {

@@ -4,11 +4,14 @@ import io.temporal.activity.Activity;
 import io.temporal.activity.ActivityOptions;
 import io.temporal.common.RetryOptions;
 import io.temporal.workflow.Workflow;
+import org.slf4j.Logger;
 import utilities.PaymentResponse;
 
 import java.time.Duration;
 
 public class ShippingNotificationWorkflowImpl implements ShippingNotificationWorkflow {
+
+    public static final Logger logger = Workflow.getLogger(ShippingNotificationWorkflowImpl.class);
 
     ActivityOptions options = ActivityOptions.newBuilder()
             .setRetryOptions(RetryOptions
@@ -24,9 +27,11 @@ public class ShippingNotificationWorkflowImpl implements ShippingNotificationWor
 
         //Register Shipping Record - currently does nothing
         registerShippingActivity.registerShippingRecord();
+        logger.info("Shipping record registered");
 
         //Send Notifications - currently does nothing
         sendNotificationActivity.notifyCustomer();
+        logger.info("Notification Sent to Customer");
 
 
 
