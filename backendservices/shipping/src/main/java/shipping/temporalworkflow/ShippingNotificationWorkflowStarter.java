@@ -1,6 +1,7 @@
 package shipping.temporalworkflow;
 
 import io.temporal.client.WorkflowClient;
+import io.temporal.client.WorkflowExecutionAlreadyStarted;
 import io.temporal.client.WorkflowOptions;
 import io.temporal.serviceclient.WorkflowServiceStubs;
 import shipping.ShippingNotificationWorkflow;
@@ -8,7 +9,7 @@ import utilities.PaymentResponse;
 
 public class ShippingNotificationWorkflowStarter {
     public static void main(String[] args) {
-        //Assume read from message bus and payment response is populated
+        //Assume record is read from message bus and payment response is populated
         PaymentResponse paymentResponse = new PaymentResponse("orderId","shippingId","success");
 
 
@@ -19,11 +20,17 @@ public class ShippingNotificationWorkflowStarter {
         WorkflowOptions options = WorkflowOptions.newBuilder()
                 .setWorkflowId(paymentResponse.getOrderId()+"-workflowId")
                 .setTaskQueue("order-shipping").build();
+
         ShippingNotificationWorkflow workflow = client.newWorkflowStub(ShippingNotificationWorkflow.class, options);
 
-        //Use a fire and forget mechanism so that workflow start asynchronously and you continue other processing
+        //Use a fire and forget mechanism so that workflow start asynchronously and you continue other order processing
+        try {
+            WorkflowClient.start(workflow::shipAndNotify, paymentResponse);
+        } catch (WorkflowExecutionAlreadyStarted e) {
+            // Do Nothing - Ignore
+        }
 
-        workflow.shipAndNotify(paymentResponse);
+
 
         System.out.println("Shipping workflow completed and Notfication sent");
 
