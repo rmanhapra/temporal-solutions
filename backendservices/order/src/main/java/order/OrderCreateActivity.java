@@ -7,4 +7,7 @@ import io.temporal.activity.ActivityMethod;
 public interface OrderCreateActivity {
     @ActivityMethod
     OrderCreate createOrderActivity(OrderCreate orderCreate);
+
+    @ActivityMethod
+    boolean reverseCreateOrderActivity(String orderId);
 }

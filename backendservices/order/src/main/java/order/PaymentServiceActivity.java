@@ -10,4 +10,7 @@ public interface PaymentServiceActivity {
     @ActivityMethod
     public PaymentResponse makePayment(PaymentRequest paymentRequest);
 
+    @ActivityMethod
+    public PaymentResponse refundPayment(PaymentRequest paymentRequest);
+
 }

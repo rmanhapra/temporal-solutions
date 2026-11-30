@@ -7,4 +7,7 @@ import io.temporal.activity.ActivityMethod;
 public interface ReserveInventoryActivity {
     @ActivityMethod
     void reserveIteminInventory(String item, int quantity);
+
+    @ActivityMethod
+    void restockIteminInventory(String item, int quantity);
 }

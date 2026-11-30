@@ -20,4 +20,15 @@ public class OrderCreateActivitlyImpl implements OrderCreateActivity {
             return orders.get(orderCreate.extOrderId);
 
     }
+
+    /**
+     * removes the order. The key is the same one used by OrderCreate
+     *
+     *
+     * @return true if an order was removed, false if there was nothing to remove
+     */
+    @Override
+    public boolean reverseCreateOrderActivity(String orderId) {
+        return orders.remove(orderId) != null;
+    }
 }

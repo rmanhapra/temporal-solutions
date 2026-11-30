@@ -16,7 +16,7 @@ public class Payment {
         }
 
         // Simulate a slow payment provider.
-        sleep(30000);
+        sleep(5000);
 
         String paymentId = UUID.randomUUID().toString();
         return PaymentRecord.addPaymentRecord(request.getOrderId(), paymentId, "SUCCESS");
